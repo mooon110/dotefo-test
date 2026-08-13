@@ -1,0 +1,26 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--legacy-peer-deps"
+
+# Next.js essential plugin is auto-installed by Netlify for Next.js 13.5+
+# This config ensures all routes work
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[functions]
+  # Increase timeout for serverless functions (for DB operations)
+  included_files = ["!node_modules/.cache/**"]
+
+# Redirects for SPA behavior (handled by Next.js plugin)
+[[redirects]]
+  from = "/go/*"
+  to = "/.netlify/functions/___netlify-handler"
+  status = 200
+
+# Environment variables must be set in Netlify dashboard:
+# DATABASE_URL, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
